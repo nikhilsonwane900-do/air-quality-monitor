@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Live Air Quality Monitoring Dashboard">
+  <title>Air Quality Monitor</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="desktop.css">
+</head>
+<body>
+  <main>
+    <section class="dashboard">
+      <header>
+        <div><p>ENVIRONMENT STATION • 01</p><h1>Air Quality Monitor</h1></div>
+        <button class="menu" aria-label="More options">⋮</button>
+      </header>
+      <div class="statusbar"><span class="dot" id="statusDot"></span><span id="statusText">Device connected</span><small id="updateText">Updated just now</small></div>
+      <section class="gauge" role="meter" aria-label="AQI meter" aria-valuemin="0" aria-valuemax="300">
+        <div class="gauge-scale"><span class="tick t0">0</span><span class="tick t50">50</span><span class="tick t100">100</span><span class="tick t150">150</span><span class="tick t200">200</span><span class="tick t300">300</span></div>
+        <div class="gauge-cover"><span>AQI</span><strong id="aqi">72</strong><b id="aqiStatus">Moderate</b></div>
+        <div class="needle" id="needle"><i></i></div>
+      </section>
+      <section class="readings">
+        <article><span class="sensor-icon pm">●</span><div><p>PM2.5</p><small>Fine particles</small></div><strong><span id="pm25">36.5</span><em>µg/m³</em></strong></article>
+        <article><span class="sensor-icon co">●</span><div><p>Carbon Monoxide</p><small>CO sensor</small></div><strong><span id="co">12</span><em>ppm</em></strong></article>
+        <article><span class="sensor-icon gas">●</span><div><p>MQ135 Gas</p><small>Air contaminants</small></div><strong><span id="mq135">48</span><em>ppm</em></strong></article>
+        <article><span class="sensor-icon temp">♨</span><div><p>Temperature</p><small>Ambient</small></div><strong><span id="temperature">29.4</span><em>°C</em></strong></article>
+        <article><span class="sensor-icon humidity">◉</span><div><p>Humidity</p><small>Relative</small></div><strong><span id="humidity">56.2</span><em>%</em></strong></article>
+      </section>
+      <section class="live">
+        <div class="section-title"><div><p>LIVE DATA GRAPH</p><small>Last 30 minutes</small></div><div class="legend"><span class="blue">AQI</span><span class="orange">Temp</span><span class="teal">Humidity</span></div></div>
+        <div class="chart"><svg viewBox="0 0 100 60" preserveAspectRatio="none"><polyline id="area" class="area"></polyline><polyline id="aqiLine" class="aqi-line"></polyline><polyline class="temp-line" points="0,39 10,37 20,38 30,34 40,35 50,33 60,34 70,31 80,32 90,29 100,31"></polyline><polyline class="humidity-line" points="0,27 10,29 20,28 30,30 40,29 50,31 60,30 70,32 80,31 90,33 100,32"></polyline></svg><div class="xlabels"><span>Now</span><span>-10 min</span><span>-20 min</span><span>-30 min</span></div></div>
+      </section>
+      <button class="control" id="controlButton">Pause live monitoring</button>
+    </section>
+    <footer>Smart Air Pollution Detection System • Civil Engineering Project . By Nikhil Sonwane</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
